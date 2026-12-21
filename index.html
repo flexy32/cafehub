@@ -71,7 +71,7 @@ html.locked{overflow:hidden}
 #spice3{left:calc(var(--ox) + 900 * var(--r));top:calc(var(--oy) + 612 * var(--r));width:calc(138 * var(--r));height:calc(138 * var(--r));filter:blur(calc(5 * var(--r)));}
 
 /* SPLASH */
-#splash{position:fixed;inset:0;width:100vw;height:100vh;z-index:100;pointer-events:none;background:#1C130E;display:block;}
+#splash{position:fixed;inset:0;width:100vw;height:100vh;z-index:100;pointer-events:none;background:transparent;display:block;}
 
 /* Small tier */
 @media (max-width:819px), (orientation:portrait) and (max-width:1024px){
@@ -171,6 +171,24 @@ html.locked{overflow:hidden}
 </main>
 
 
+<script>
+(function(){
+  // Fallback: if the module fails to load (e.g. CDN blocked), remove the splash so the page is usable.
+  window.__splashStarted = false;
+  function unlock(){
+    var s=document.getElementById('splash');
+    if(s) s.remove();
+    document.documentElement.classList.remove('locked');
+    document.body.style.overflow = '';
+    // ensure content visible
+    var els = document.querySelectorAll('.site-nav .logo, .site-nav .links a, .site-nav .tools > *, .headline-block h1 span, .headline-block .spec');
+    els.forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+  }
+  setTimeout(function(){ if(!window.__splashStarted){ unlock(); } }, 1200);
+  setTimeout(function(){ var s=document.getElementById('splash'); if(s){ unlock(); } }, 4000);
+  window.addEventListener('error', function(){ setTimeout(function(){ if(document.getElementById('splash')) unlock(); }, 100); });
+})();
+</script>
 <script type="importmap">
 {
   "imports": {
@@ -244,10 +262,10 @@ let vortexShift = 0;
    SPLASH
 ========================= */
 const splash = document.getElementById('splash');
-const sctx = splash.getContext('2d');
+const sctx = splash ? splash.getContext('2d') : null;
 let splashStart = null;
 let splashDone = false;
-let splashSkipped = reduce || (window.scrollY > 20);
+let splashSkipped = reduce || (window.scrollY > 20) || !splash || !sctx;
 
 function seeded(seed){ let s=seed>>>0; return ()=>{ s = (Math.imul(s,16807)) % 2147483647; return s/2147483647; }; }
 const rnd = seeded(7);
@@ -289,8 +307,18 @@ function blob(ctx,x,y,s,angle){
   ctx.restore();
 }
 
+function forceEndSplash(){
+  if(splashDone) return;
+  splashDone = true;
+  try{ if(splash) splash.remove(); }catch(e){}
+  html.classList.remove('locked');
+  try{ startEntranceOnce(); }catch(e){}
+  try{ onResize(); }catch(e){}
+  try{ requestFrame(); }catch(e){}
+}
 function drawSplash(ts){
   if(splashDone) return;
+  try{
   if(splashStart==null) splashStart=ts;
   const t = (ts - splashStart)/1000;
   const w = innerWidth, h = innerHeight;
@@ -537,14 +565,14 @@ function drawSplash(ts){
   // handoff / end
   if(!splashDone && t > 1.16){ startEntranceOnce(); }
   if(t >= 2.05){
-    splashDone = true;
-    splash.remove();
-    html.classList.remove('locked');
-    onResize();
-    requestFrame();
+    forceEndSplash();
     return;
   }
   requestAnimationFrame(drawSplash);
+  } catch(err){
+    console.error('Splash error', err);
+    forceEndSplash();
+  }
 }
 
 
@@ -576,12 +604,26 @@ function startEntranceOnce(){
 function lockScroll(locked){
   html.classList.toggle('locked', !!locked);
 }
+function skipSplash(){
+  if(splashDone) return;
+  forceEndSplash();
+}
+window.addEventListener('pointerdown', (e)=>{ if(!splashDone) { skipSplash(); } }, {once:true});
+window.addEventListener('keydown', (e)=>{ if(!splashDone) { skipSplash(); } }, {once:true});
+window.addEventListener('wheel', ()=>{ if(!splashDone) { skipSplash(); } }, {passive:true, once:true});
+
+window.__splashStarted = true;
 if(!splashSkipped){
   lockScroll(true);
+  // paint initial dark frame immediately
+  try{ splash.style.background='#1C130E'; }catch(e){}
   resizeSplash();
   requestAnimationFrame(drawSplash);
+  // safety: never get stuck
+  setTimeout(()=>{ if(!splashDone) forceEndSplash(); }, 2600);
 } else {
-  splash.remove();
+  window.__splashStarted = true;
+  try{ if(splash) splash.remove(); }catch(e){}
   splashDone = true;
   lockScroll(false);
   startEntranceOnce();
@@ -2657,6 +2699,13 @@ requestFrame();
 // ensure initial still frame is the glass (filmSec 0) until intro starts; but brief says "before that show the still glass"
 // and intro starts when entrance starts.
 renderFilm(0,0);
+
+  // Safety reveal: if animations didn't run, make sure content is visible
+  setTimeout(function(){
+    document.querySelectorAll('.site-nav .logo, .site-nav .links a, .site-nav .tools > *').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+    document.querySelectorAll('.headline-block h1 span, .headline-block .spec').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+  }, 1500);
+
 
 </script>
 </body>
