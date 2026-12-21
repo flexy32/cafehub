@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Hub — Authentic Nepali Taste</title>
+  <meta name="description" content="Cafe Hub brings the authentic flavours of Nepal to your table — dhido with gundruk, momo, chowmin and more. A cosy Nepali cafe in Kathmandu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>&#9906; Kathmandu, Nepal &nbsp;|&nbsp; Since 2014</span>
+      <span class="topbar-right">Open Today: 7:00 AM – 10:00 PM &nbsp;&nbsp; <a href="tel:+9771234567890">+977 1 234 5678</a></span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Cafe Hub home">
+        <span class="brand-mark">&#9776;</span>
+        <span class="brand-text">
+          <strong>Cafe Hub</strong>
+          <small>Cafe Hub &nbsp;·&nbsp; Nepali Swad</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#menu" class="btn btn-small btn-primary nav-cta">Order Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Nepali Khana · Gharko Swad</p>
+        <h1>Taste of Nepal,<br><em>Served with Heart.</em></h1>
+        <p class="hero-sub">From steaming <strong>dhido with gundruk</strong> to juicy <strong>momo</strong> and spicy <strong>chowmin</strong> — every bite at Cafe Hub is a celebration of our hills, our heritage, and our home.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+          <a href="#about" class="btn btn-outline">Our Story</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12+</strong><span>Years Serving</span></div>
+          <div><strong>50+</strong><span>Nepali Dishes</span></div>
+          <div><strong>4.9&#9733;</strong><span>Guest Rating</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="plate">
+          <div class="plate-inner">
+            <span class="food-emoji">&#127858;</span>
+            <span class="food-label">Dhido · Gundruk</span>
+          </div>
+        </div>
+        <div class="float-card card-momo"><span>&#129375;</span> Momo Special</div>
+        <div class="float-card card-chowmin"><span>&#127836;</span> Chowmin</div>
+        <div class="float-card card-tea"><span>&#9749;</span> Masala Tea</div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ HIGHLIGHTS STRIP ============ -->
+  <section class="highlights">
+    <div class="container highlight-grid">
+      <div class="highlight"><span class="h-icon">&#127806;</span><div><strong>100% Authentic</strong><small>Traditional recipes, local ingredients</small></div></div>
+      <div class="highlight"><span class="h-icon">&#129382;</span><div><strong>Farm to Table</strong><small>Fresh from Nepali farms daily</small></div></div>
+      <div class="highlight"><span class="h-icon">&#127881;</span><div><strong>Celebrate With Us</strong><small>Parties, festivals & gatherings</small></div></div>
+      <div class="highlight"><span class="h-icon">&#128757;</span><div><strong>Dine & Delivery</strong><small>Enjoy here or at your home</small></div></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Hamro Menu</p>
+        <h2>Flavours From Every Corner of Nepal</h2>
+        <p>Handpicked favourites, made fresh every day with love and a little bit of hill-spice.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab active" data-tab="all">All</button>
+        <button class="tab" data-tab="classic">Classic Nepali</button>
+        <button class="tab" data-tab="snacks">Snacks &amp; Street Food</button>
+        <button class="tab" data-tab="drinks">Drinks &amp; Desserts</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Classic Nepali -->
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-dhido"><span>&#127858;</span><span class="badge">Signature</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Dhido with Gundruk</h3><span class="price">Rs. 320</span></div>
+            <p>Millet or corn dough served with tangy fermented gundruk, spicy achar and fresh greens — the true taste of the hills.</p>
+            <span class="tag">Dhido · Gundruk</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-momo"><span>&#129375;</span><span class="badge">Bestseller</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Steam Momo</h3><span class="price">Rs. 240</span></div>
+            <p>Delicate hand-folded dumplings filled with juicy spiced meat or vegetables, served with our secret tomato achar.</p>
+            <span class="tag">Momo · Chutney</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-dal"><span>&#127835;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Dal Bhat Tarkari</h3><span class="price">Rs. 280</span></div>
+            <p>Soft rice, warm lentil dal, seasonal curries, achar and papad — the comforting Nepali thali that feels like home.</p>
+            <span class="tag">Dal Bhat · Tarkari</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-thukpa"><span>&#127836;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Thukpa &amp; Thenthuk</h3><span class="price">Rs. 260</span></div>
+            <p>Hearty Himalayan noodle soup with vegetables, beans and aromatic spices — perfect for a chilly Kathmandu evening.</p>
+            <span class="tag">Thukpa · Thenthuk</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-chicken"><span>&#127831;</span><span class="badge">Chef's Pick</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Chicken Curry (Kukhura)</h3><span class="price">Rs. 380</span></div>
+            <p>Slow-cooked country chicken in a rich, fiery masala gravy. Best enjoyed with steamed rice or hot dhido.</p>
+            <span class="tag">Kukhura Ko Masu</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="classic">
+          <div class="card-img img-chowmin"><span>&#127837;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Nepali Chowmin</h3><span class="price">Rs. 220</span></div>
+            <p>Wok-tossed noodles with crunchy veggies, egg or chicken, soy and our desi spice mix. Street-food magic on a plate.</p>
+            <span class="tag">Chowmin · Street Food</span>
+          </div>
+        </article>
+
+        <!-- Snacks & Street Food -->
+        <article class="menu-card" data-category="snacks">
+          <div class="card-img img-samosa"><span>&#129375;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Samosa &amp; Pakora</h3><span class="price">Rs. 120</span></div>
+            <p>Golden, crispy potato-filled samosas and spiced onion pakoras with mint and tamarind chutneys.</p>
+            <span class="tag">Samosa · Pakora</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="snacks">
+          <div class="card-img img-sekuwa"><span>&#127842;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Sekuwa &amp; Chatpate</h3><span class="price">Rs. 260</span></div>
+            <p>Smoky grilled meat skewers tossed with onions, chilli and lime — a favourite evening snack across Nepal.</p>
+            <span class="tag">Sekuwa · Chatpate</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="snacks">
+          <div class="card-img img-pau"><span>&#129366;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Pau Bhaji</h3><span class="price">Rs. 180</span></div>
+            <p>Buttered dinner rolls with a spicy mashed vegetable curry — a rainy-day classic loved by every Nepali.</p>
+            <span class="tag">Pau · Bhaji</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="snacks">
+          <div class="card-img img-sel"><span>&#129391;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Sel Roti &amp; Achar</h3><span class="price">Rs. 150</span></div>
+            <p>Crispy, ring-shaped traditional rice bread served with potato curry and tangy tomato achar.</p>
+            <span class="tag">Sel Roti</span>
+          </div>
+        </article>
+
+        <!-- Drinks & Desserts -->
+        <article class="menu-card" data-category="drinks">
+          <div class="card-img img-tea"><span>&#9749;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Masala Chiya</h3><span class="price">Rs. 60</span></div>
+            <p>Strong Himalayan tea brewed with ginger, cardamom, cinnamon and a touch of warmth in every sip.</p>
+            <span class="tag">Masala Chiya</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="card-img img-lassi"><span>&#129371;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Lassi &amp; Juices</h3><span class="price">Rs. 90</span></div>
+            <p>Creamy sweet or salted yoghurt lassi, plus fresh seasonal fruit juices to cool you down.</p>
+            <span class="tag">Lassi · Juice</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="card-img img-rasbari"><span>&#127854;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Rasbari &amp; Kheer</h3><span class="price">Rs. 140</span></div>
+            <p>Soft milk dumplings in warm cardamom syrup, or creamy rice pudding topped with nuts and saffron.</p>
+            <span class="tag">Rasbari · Kheer</span>
+          </div>
+        </article>
+
+        <article class="menu-card" data-category="drinks">
+          <div class="card-img img-coffee"><span>&#9749;</span></div>
+          <div class="card-body">
+            <div class="card-title"><h3>Hill Coffee</h3><span class="price">Rs. 120</span></div>
+            <p>Locally sourced Nepali beans, fresh-brewed — a modern twist to complement our traditional kitchen.</p>
+            <span class="tag">Coffee · Hill Brew</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-footer">
+        <p>Looking for something else? We also serve <strong>Newari platters, jhol momo, sadheko momo, rolls, sandwiches, momo-chowmin combos &amp; festive thalis</strong>.</p>
+        <a href="#contact" class="btn btn-outline">Ask About Today's Special</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-frame">
+          <div class="about-illustration" aria-hidden="true">
+            <span class="a-1">&#127858;</span><span class="a-2">&#129375;</span><span class="a-3">&#9749;</span><span class="a-4">&#129391;</span>
+          </div>
+          <span class="about-caption">Gharko Swad, Har Din</span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Hamro Katha</p>
+        <h2>A Little Corner of Nepal in the Heart of the City</h2>
+        <p>Cafe Hub began in 2014 with one simple idea: to serve food that tastes like home. Our recipes come from grandmothers in the hills, our spices from local markets, and our warmth from the Nepali spirit of <em>atithi devo bhava</em> — the guest is god.</p>
+        <p>Whether you're craving a plate of dhido with gundruk like your mother made, sharing a basket of momo with friends, or just stopping by for a cup of masala chiya, there's a seat waiting for you here.</p>
+        <div class="about-points">
+          <div><span>&#10003;</span> Recipes passed down through generations</div>
+          <div><span>&#10003;</span> Locally sourced, fresh ingredients</div>
+          <div><span>&#10003;</span> Vegetarian &amp; non-vegetarian options</div>
+          <div><span>&#10003;</span> Friendly service, family atmosphere</div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Visit Us Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Tasbirharu</p>
+        <h2>A Feast for the Eyes</h2>
+        <p>Take a peek at what's cooking in our kitchen.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item g1"><span>&#127858;<br><small>Dhido &amp; Gundruk</small></span></div>
+        <div class="gallery-item g2"><span>&#129375;<br><small>Steam Momo</small></span></div>
+        <div class="gallery-item g3"><span>&#127837;<br><small>Chowmin</small></span></div>
+        <div class="gallery-item g4"><span>&#9749;<br><small>Masala Chiya</small></span></div>
+        <div class="gallery-item g5"><span>&#127835;<br><small>Festive Thali</small></span></div>
+        <div class="gallery-item g6"><span>&#129391;<br><small>Sel Roti</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonial-section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Grahakharu Ka Kura</p>
+        <h2>Loved by Locals &amp; Travellers</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The dhido with gundruk took me right back to my village. Authentic, warm and full of flavour. Cafe Hub is my happy place!"</p>
+          <div class="who"><span class="avatar">SA</span><div><strong>Sita A.</strong><small>Regular guest, Kathmandu</small></div></div>
+        </div>
+        <div class="testimonial featured">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Best momo in town — juicy, perfectly spiced, and the achar is addictive. The chowmin is a must-try too. Highly recommend!"</p>
+          <div class="who"><span class="avatar">RK</span><div><strong>Rajan K.</strong><small>Food blogger</small></div></div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Loved the cosy vibe and the masala chiya. It feels like sitting in a Nepali home. Friendly staff and great prices."</p>
+          <div class="who"><span class="avatar">EM</span><div><strong>Emma M.</strong><small>Traveller from Australia</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Bhetna Aaunuhos</p>
+        <h2>Come hungry, leave happy.</h2>
+        <p>Gather your friends and family — there's always room at our table. Drop by for a quick bite or settle in for a full Nepali feast.</p>
+        <div class="contact-list">
+          <div><span>&#9906;</span><div><strong>Find Us</strong><small>Kumaripati, Lalitpur, Kathmandu, Nepal</small></div></div>
+          <div><span>&#128222;</span><div><strong>Call Us</strong><small><a href="tel:+9771234567890">+977 1 234 5678</a></small></div></div>
+          <div><span>&#9993;</span><div><strong>Email</strong><small><a href="mailto:hello@cafehub.np">hello@cafehub.np</a></small></div></div>
+          <div><span>&#128337;</span><div><strong>Opening Hours</strong><small>Every day · 7:00 AM – 10:00 PM</small></div></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h3>Send us a message</h3>
+        <div class="form-row">
+          <input type="text" placeholder="Your name" aria-label="Your name" required />
+          <input type="email" placeholder="Email address" aria-label="Email address" required />
+        </div>
+        <input type="text" placeholder="Subject" aria-label="Subject" />
+        <textarea placeholder="Your message..." aria-label="Your message" rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-light">
+          <span class="brand-mark">&#9776;</span>
+          <span class="brand-text"><strong>Cafe Hub</strong><small>Nepali Swad</small></span>
+        </a>
+        <p>Authentic Nepali food made with love, served with a smile. Your home away from home in Kathmandu.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About Us</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Our Specialities</h4>
+        <a href="#menu">Dhido with Gundruk</a><a href="#menu">Steam Momo</a><a href="#menu">Nepali Chowmin</a><a href="#menu">Dal Bhat Tarkari</a><a href="#menu">Masala Chiya</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="TikTok">&#9835;</a><a href="#" aria-label="YouTube">&#9654;</a>
+        </div>
+        <p class="newsletter-title">Get updates &amp; offers</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter" required />
+          <button type="submit" aria-label="Subscribe">&#10148;</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Cafe Hub. All rights reserved. Made with &#10084; in Nepal.</span>
+      <span>Nepal</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
