@@ -3,22 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page not found — Chulo & Chiya</title>
+  <title>Page Not Found | Cafe Hub</title>
   <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root{--paper:#F4EBDD;--ink:#2A1A12;--brick:#A5412B;}
-    *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:Georgia,serif;padding:24px;text-align:center}
-    .card{max-width:520px} h1{font-size:clamp(40px,8vw,72px);margin:0;color:var(--brick);line-height:.9} h2{font-size:28px;margin:18px 0 10px}
-    p{line-height:1.7;color:#5a4a40;margin:0 0 24px;font-family:system-ui,sans-serif}
-    a{display:inline-block;padding:14px 24px;border-radius:999px;background:var(--brick);color:#F4EBDD;text-decoration:none;font:700 15px/1 system-ui,sans-serif}
+    :root { --cream: #F5F0E8; --espresso: #2B1D14; --caramel: #B8793E; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: "Inter", system-ui, sans-serif;
+      text-align: center;
+    }
+    .card { max-width: 520px; }
+    .code {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4F5D48;
+      margin: 0 0 16px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      color: var(--espresso);
+    }
+    p {
+      margin: 0 0 28px;
+      line-height: 1.8;
+      color: #5A4D42;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 14px 28px;
+      background: var(--caramel);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    a:hover { background: #A66A35; }
+    a:focus-visible { outline: 2px solid var(--espresso); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>404</h1>
-    <h2>This page wandered off the hearth.</h2>
-    <p>The page you’re looking for doesn’t exist. Let’s get you back to the warmth.</p>
-    <a href="/cafehub/">Back to Chulo &amp; Chiya</a>
+    <p class="code">404</p>
+    <h1>This page isn't on the menu.</h1>
+    <p>The page you're looking for doesn't exist or has been moved. Let's get you back to Cafe Hub.</p>
+    <a href="./">Back to Home</a>
   </div>
 </body>
 </html>
